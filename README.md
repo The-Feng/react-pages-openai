@@ -1,70 +1,142 @@
-# Getting Started with Create React App
+# 🚀 React + OpenAI 聊天应用
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+基于 React 和 OpenAI API 的现代化聊天应用，部署在 Cloudflare Pages 上。
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-19.2.0-blue)
+![Apollo Client](https://img.shields.io/badge/Apollo_Client-4.0.9-purple)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-orange)
 
-In the project directory, you can run:
+## ✨ 特性
 
-### `npm start`
+- 🎨 现代化 UI 设计，紫色渐变主题
+- 💬 实时 OpenAI 对话功能
+- 📱 响应式设计，支持移动端
+- ⚡ 基于 GraphQL (Apollo Client) 的数据管理
+- 🌐 部署在 Cloudflare Pages 上，全球 CDN 加速
+- 🔄 GitHub Actions 自动化部署
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🛠️ 技术栈
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **前端框架**: React 19.2.0
+- **数据管理**: Apollo Client 4.0.9
+- **API**: OpenAI GPT-3.5-turbo
+- **部署平台**: Cloudflare Pages
+- **CI/CD**: GitHub Actions
 
-### `npm test`
+## 📦 快速开始
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 安装依赖
 
-### `npm run build`
+```bash
+npm install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 本地开发
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+访问 [http://localhost:3000](http://localhost:3000)
 
-### `npm run eject`
+### 构建生产版本
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm run build
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🚀 部署
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 方式一：GitHub Actions 自动部署（推荐）
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. 在 GitHub 仓库设置中添加以下 Secrets：
+   - `CLOUDFLARE_API_TOKEN`
+   - `CLOUDFLARE_ACCOUNT_ID`
 
-## Learn More
+2. 推送代码到 `main` 分支即可自动部署
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+git add .
+git commit -m "Deploy to Cloudflare Pages"
+git push origin main
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 方式二：手动部署
 
-### Code Splitting
+```bash
+# 首次登录
+npx wrangler login
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+# 部署到生产环境
+npm run deploy:prod
+```
 
-### Analyzing the Bundle Size
+**详细部署说明请查看 [DEPLOYMENT.md](DEPLOYMENT.md)**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📁 项目结构
 
-### Making a Progressive Web App
+```
+react-pages-openai/
+├── public/
+│   ├── _headers         # Cloudflare Pages 安全头配置
+│   └── _redirects       # SPA 路由重定向规则
+├── src/
+│   ├── App.js           # 主应用组件
+│   ├── App.css          # 样式文件
+│   ├── apollo-client.js # Apollo Client 配置
+│   └── index.js         # 应用入口
+├── .github/
+│   └── workflows/
+│       └── deploy.yml   # GitHub Actions 部署配置
+├── wrangler.toml        # Cloudflare Pages 配置
+├── package.json
+└── DEPLOYMENT.md        # 详细部署文档
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🎨 UI 预览
 
-### Advanced Configuration
+应用采用现代化紫色渐变设计：
+- 渐变背景色
+- 圆润的聊天气泡
+- 平滑的动画效果
+- 优雅的空状态展示
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🔧 可用脚本
 
-### Deployment
+| 命令 | 说明 |
+|------|------|
+| `npm start` | 启动开发服务器 |
+| `npm run build` | 构建生产版本 |
+| `npm test` | 运行测试 |
+| `npm run deploy` | 部署到 Cloudflare Pages（开发） |
+| `npm run deploy:prod` | 部署到 Cloudflare Pages（生产） |
+| `npm run pages:dev` | 本地预览 Pages 环境 |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🌐 后端 API
 
-### `npm run build` fails to minify
+后端 GraphQL API 部署在 Cloudflare Workers：
+- API 地址: `https://koa-workers-openai-production.gjf20001001.workers.dev/`
+- 支持 OpenAI GPT-3.5-turbo 模型
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 📝 环境变量
+
+如需自定义后端 API 地址，可在 `src/apollo-client.js` 中修改 `uri` 配置。
+
+## 🤝 贡献
+
+欢迎提交 Issue 和 Pull Request！
+
+## 📄 许可证
+
+MIT
+
+## 🔗 相关链接
+
+- [Cloudflare Pages 文档](https://developers.cloudflare.com/pages/)
+- [React 官方文档](https://react.dev/)
+- [Apollo Client 文档](https://www.apollographql.com/docs/react/)
+- [OpenAI API 文档](https://platform.openai.com/docs/)
+
+---
+
+Made with ❤️ using React and Cloudflare Pages
